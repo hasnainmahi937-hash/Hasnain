@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AESYHA - MY QUEEN 🔥</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Orbitron:wght@900&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #000; overflow: hidden; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            font-family: 'Cinzel', serif;
+        }
+        .fire-bg {
+            position: fixed; width: 100%; height: 100%;
+            background: radial-gradient(ellipse at bottom, #8b0000 0%, #000 70%);
+            animation: flicker 3s infinite alternate;
+        }
+        @keyframes flicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+        .flame {
+            position: absolute; bottom: -50px; width: 10px; height: 100px;
+            background: linear-gradient(to top, transparent, #ff4500, #ff8c00, #ffd700);
+            border-radius: 50% 50% 0 0; filter: blur(8px);
+            animation: rise 4s linear infinite;
+        }
+        @keyframes rise { 
+            0% { transform: translateY(0) scaleX(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scaleX(0.5); opacity: 0; }
+        }
+        .container {
+            z-index: 10; text-align: center; padding: 50px 30px;
+            border: 5px solid #ffd700; background: rgba(0,0,0,0.9);
+            box-shadow: 0 0 50px #ff4500, inset 0 0 50px #8b0000;
+            animation: pulse 2s infinite; max-width: 90%;
+        }
+        @keyframes pulse { 0%, 100% { box-shadow: 0 0 50px #ff4500, inset 0 0 50px #8b0000; }
+            50% { box-shadow: 0 0 80px #ffd700, inset 0 0 80px #ff4500; } }
+        .title {
+            font-family: 'Orbitron', sans-serif; font-weight: 900;
+            font-size: 3.5rem; background: linear-gradient(45deg, #ffd700, #ff4500, #ffd700);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px #ff4500; animation: shake 0.5s infinite;
+            letter-spacing: 5px; margin-bottom: 20px;
+        }
+        @keyframes shake { 0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+        .crown { font-size: 5rem; animation: bounce 1s infinite; display: inline-block; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .text {
+            color: #ffd700; font-size: 1.3rem; line-height: 2; 
+            text-shadow: 0 0 10px #ff4500; font-weight: 700; margin: 20px 0;
+        }
+        .name {
+            font-size: 2.2rem; color: #ff4500; margin: 20px 0;
+            text-shadow: 0 0 20px #ffd700, 0 0 40px #ff4500;
+            animation: glow 1.5s infinite alternate;
+        }
+        @keyframes glow { from { text-shadow: 0 0 20px #ffd700; }
+            to { text-shadow: 0 0 40px #ffd700, 0 0 60px #ff4500; } }
+        .play-btn {
+            margin-top: 25px; padding: 15px 40px; background: transparent;
+            border: 3px solid #ffd700; color: #ffd700; font-family: 'Orbitron';
+            font-size: 1.2rem; font-weight: 900; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 0 20px #ffd700; animation: btnGlow 2s infinite;
+        }
+        @keyframes btnGlow { 0%, 100% { box-shadow: 0 0 20px #ffd700; }
+            50% { box-shadow: 0 0 40px #ff4500, 0 0 60px #ffd700; } }
+        .play-btn:hover { background: #ffd700; color: #000; transform: scale(1.1); }
+        .thunder {
+            position: absolute; width: 2px; height: 100px; background: #fff;
+            opacity: 0; animation: lightning 8s infinite;
+        }
+        @keyframes lightning { 0%, 90%, 100% { opacity: 0; }
+            92%, 94% { opacity: 1; box-shadow: 0 0 20px #fff; } }
+    </style>
+</head>
+<body>
+    <div class="fire-bg" id="fireBg"></div>
+    <div class="thunder" style="left:20%; animation-delay:2s;"></div>
+    <div class="thunder" style="left:80%; animation-delay:5s;"></div>
+    <div class="container">
+        <div class="crown">👑</div>
+        <div class="title">AESYHA</div>
+        <div class="text">
+            HUMEIN TUMSE HUA HAI PYAAR ❤️<br>
+            YOU ARE MY QUEEN, MY FIRE<br>
+            YOU RULE MY HEART FOREVER<br>
+            YOU ARE MY EVERYTHING
+        </div>
+        <div class="name">⚡ HASNAIN MAHI ⚡</div>
+        <button class="play-btn" onclick="playMusic()">▶ PLAY OUR SONG</button>
+    </div>
+    
+    <!-- YOUTUBE EMBED - Auto play nahi hoga, button dabana parega -->
+    <div id="player" style="display:none;"></div>
+    
+    <script>
+        // Fire animation
+        const fireBg = document.getElementById('fireBg');
+        for(let i = 0; i < 20; i++) {
+            let flame = document.createElement('div');
+            flame.className = 'flame';
+            flame.style.left = Math.random() * 100 + 'vw';
+            flame.style.animationDelay = Math.random() * 4 + 's';
+            flame.style.height = Math.random() * 80 + 50 + 'px';
+            fireBg.appendChild(flame);
+        }
+        
+        // Music Player Function
+        function playMusic() {
+            // YouTube video ID: Humein Tumse Hua Hai Pyaar
+            window.open('https://www.youtube.com/watch?v=VCOS9tyo3gA&autoplay=1', '_blank');
+            document.querySelector('.play-btn').innerHTML = '🎵 PLAYING... 🎵';
+        }
+    </script>
+</body>
+  </html>
